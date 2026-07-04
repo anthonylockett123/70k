@@ -1,0 +1,23 @@
+# RLBot v5 match config used by the launcher to start a game with shimbers.
+# See https://wiki.rlbot.org/ for the full schema.
+
+[rlbot]
+launcher = "epic"          # "epic" | "steam"
+auto_start_bots = true
+
+[match]
+game_mode = "Soccer"
+game_map_upk = "Stadium_P"  # swap for a custom map name once maps.zip is installed (see assets/)
+skip_replays = true
+instant_start = true
+existing_match_behavior = "Restart"
+
+[[cars]]
+config = "../bot.toml"
+team = 0
+
+[[cars]]
+name = "Allstar"
+team = 1
+type = "psyonix"
+skill = 1.0

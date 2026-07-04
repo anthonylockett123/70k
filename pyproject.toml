@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shimbers"
+version = "0.1.0"
+description = "shimbers - an RLBot v5 Rocket League bot with a RocketSim/RLGym training pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "psutil>=5.9",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+# The live in-game bot (Windows + Rocket League). Kept separate so the trainer can be
+# installed on Linux CI without pulling the game-only deps.
+live = [
+    "rlbot>=5.0.0",
+    "keyboard>=0.13.5",
+]
+# Headless training on RocketSim.
+train = [
+    "rlgym-sim>=2.0.0",
+    "rlgym-ppo>=1.0.0",
+    "torch>=2.0",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.5.0",
+    "mypy>=1.8",
+]
+
+[project.scripts]
+shimbers = "shimbers.launcher.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+packages = ["shimbers"]
+mypy_path = "src"

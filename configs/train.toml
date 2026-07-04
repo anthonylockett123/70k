@@ -1,0 +1,30 @@
+# RocketSim / RLGym-PPO training config for shimbers.
+# Tune reward_weights to emphasise the mechanics you care about most.
+
+processes = 32              # parallel RocketSim env processes (raise to hit billions of steps fast)
+timesteps = 5_000_000_000  # total training steps ("billions")
+team_size = 1
+spawn_opponents = true
+tick_skip = 8
+timeout_seconds = 10
+
+ts_per_iteration = 100_000
+ppo_batch_size = 100_000
+ppo_minibatch_size = 25_000
+ppo_epochs = 3
+policy_layers = [512, 512, 256, 256]
+critic_layers = [512, 512, 256, 256]
+checkpoints = "checkpoints/shimbers"
+wandb = false
+
+[reward_weights]
+touch = 0.1
+ball_to_goal = 1.0
+aerial_height = 0.05
+boost = 0.02
+air_dribble = 2.0
+flip_reset = 5.0     # "pop resets"
+bump_flick = 3.0     # air-dribble bump / flick resets
+wavedash = 1.0
+speed_flip = 1.0
+demo_dodge = 1.5     # dodge demos on offense
