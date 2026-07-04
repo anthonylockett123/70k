@@ -1,0 +1,13 @@
+# RLBot v5 bot definition for shimbers.
+
+[settings]
+name = "shimbers"
+# Entry point: the launcher/runner loads shimbers.bot.Shimbers. RLBot's Python loader can also
+# point directly at a script; keep this in sync with your RLBot version.
+python_file = "src/shimbers/bot.py"
+logo_file = "assets/logo.png"
+
+[details]
+developer = "Shawn"
+description = "Aerial-focused bot: air dribbles, flip resets, bump flicks, wavedashes, demo dodges."
+tags = ["aerial", "air-dribble", "flip-reset", "1v1"]

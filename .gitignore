@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Training artifacts
+checkpoints/
+runs/
+wandb/
+*.pt
+
+# Assets you drop in locally (keep the folder structure via .gitkeep)
+assets/maps/*
+assets/gigavis/*
+!assets/maps/.gitkeep
+!assets/gigavis/.gitkeep
+
+# Tooling
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
